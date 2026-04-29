@@ -1,0 +1,19 @@
+<div class="features-ticker glass-effect">
+  <div class="ticker-content">
+    @for (item of features; track $index) {
+      <div class="ticker-item">
+        <div class="gold-bullet"></div>
+        <span class="text">{{ item.text }}</span>
+        <span class="separator">/</span>
+      </div>
+    }
+    <!-- Duplicate for loop for seamless animation -->
+    @for (item of features; track $index + 'dup') {
+      <div class="ticker-item">
+        <div class="gold-bullet"></div>
+        <span class="text">{{ item.text }}</span>
+        <span class="separator">/</span>
+      </div>
+    }
+  </div>
+</div>

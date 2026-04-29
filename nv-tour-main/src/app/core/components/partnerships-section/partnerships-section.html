@@ -1,0 +1,26 @@
+<section class="partners-section section-padding">
+  <div class="section-header reveal">
+    <span class="subtitle">Trabalhamos com os melhores</span>
+    <h2 class="section-title">Parcerias Estratégicas</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="partners-grid">
+    @for (partner of partnerships; track partner.title) {
+      <div class="partner-card reveal">
+        <div class="card-visual">
+          <div class="gold-accent"></div>
+        </div>
+        <h3 class="partner-title">{{ partner.title }}</h3>
+        <p class="partner-description">{{ partner.description }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="action-wrapper reveal">
+    <button routerLink="/parcerias" class="btn-outline" (click)="verDetalhes()">
+      Conhecer Todas as Parcerias
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+  </div>
+</section>

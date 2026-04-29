@@ -1,0 +1,28 @@
+<section class="banner-container">
+  <div class="background-wrapper">
+    <div *ngFor="let img of imagens; let i = index" 
+         class="slide" 
+         [class.active]="currentIndex() === i"
+         [style.backgroundImage]="'url(' + img + ')'">
+    </div>
+    <div class="overlay"></div> 
+  </div>
+
+  <div class="content-wrapper">
+    <div class="badge reveal">Agência de Curadoria Global</div>
+    <h1 class="reveal">Viajar bem não é <span class="highlight">luxo.</span></h1>
+    <p class="reveal">É uma escolha consciente pelo cuidado, pela exclusividade e pelo atendimento que entende seus sonhos.</p>
+    <div class="cta-wrapper reveal">
+      <button class="btn-primary" routerLink="/servicos">
+        <span>Começar Minha Experiência</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+      <button class="btn-glass" (click)="scrollToExplore()">Nossa Metodologia</button>
+    </div>
+  </div>
+
+  <div class="scroll-down reveal">
+    <span class="text">Scroll para explorar</span>
+    <div class="line"></div>
+  </div>
+</section>

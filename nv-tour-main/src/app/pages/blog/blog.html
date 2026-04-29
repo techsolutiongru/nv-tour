@@ -1,0 +1,43 @@
+<app-header></app-header>
+
+<main class="blog-page">
+  <header class="blog-hero section-padding">
+    <div class="hero-content reveal">
+      <span class="category-tag">Diário de Bordo</span>
+      <h1 class="blog-title">Histórias que <span class="accent">Conectam</span></h1>
+      <p class="blog-subtitle">Explorando o mundo através de um olhar cuidadoso e experiências memoráveis.</p>
+      <div class="gold-divider"></div>
+    </div>
+  </header>
+
+  <article class="post-main section-padding reveal">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="date">{{ mainPost.date }}</span>
+        <span class="separator">/</span>
+        <span class="read-time">{{ mainPost.readTime }}</span>
+      </div>
+      <h2 class="post-title">{{ mainPost.title }}</h2>
+    </div>
+
+    <div class="post-body">
+      @for (paragraph of mainPost.content; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+
+    <footer class="post-footer">
+      <div class="premium-cta">
+        <div class="cta-content">
+          <h3>Sua próxima história começa aqui.</h3>
+          <p>Deixe-nos cuidar de cada detalhe da sua jornada perfeita.</p>
+        </div>
+        <button class="whatsapp-premium-btn" (click)="contatoWhatsapp()">
+          Solicitar Consultoria
+        </button>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,196 @@
+.partners-page {
+  background-color: var(--bg-alt);
+  min-height: 100vh;
+}
+
+.page-intro {
+  padding-top: 180px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+
+  .category-tag {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .main-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 30px;
+    
+    .accent {
+      color: var(--accent);
+    }
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  .gold-divider {
+    width: 80px;
+    height: 4px;
+    background: var(--accent);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+}
+
+.partners-vertical-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.partner-detail-item {
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(180, 142, 58, 0.1);
+  transition: var(--transition);
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.08);
+    border-color: var(--accent);
+  }
+
+  .partner-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 50px;
+  }
+
+  .partner-info {
+    flex: 1;
+
+    .partner-title {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .description {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    .benefits-container {
+      .benefits-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--accent);
+        margin-bottom: 20px;
+        font-weight: 700;
+        font-family: var(--font-sans);
+      }
+
+      .benefits-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        list-style: none;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-size: 0.95rem;
+          color: var(--text-light);
+
+          .gold-bullet {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .partner-action {
+    width: 320px;
+    display: flex;
+    align-items: center;
+
+    .action-box {
+      background: var(--primary);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+      width: 100%;
+
+      p {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+        opacity: 0.8;
+      }
+
+      .whatsapp-premium-btn {
+        width: 100%;
+        background: var(--accent);
+        color: white;
+        padding: 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+
+        &:hover {
+          background: var(--accent-hover);
+          transform: translateY(-3px);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .partner-main {
+    flex-direction: column;
+    padding: 40px !important;
+    gap: 40px !important;
+  }
+
+  .partner-action {
+    width: 100% !important;
+  }
+
+  .partner-info .partner-title {
+    font-size: 2rem;
+  }
+
+  .partner-info .benefits-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-intro {
+    padding-top: 140px;
+  }
+}

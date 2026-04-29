@@ -1,0 +1,35 @@
+<header class="header-container glass-effect" [class.scrolled]="isScrolled()" [class.menu-open]="isMenuOpen()">
+  <nav class="nav-wrapper">
+    
+    <a class="logo-section" routerLink="/" (click)="closeMenu()">
+      <div class="logo-wrapper">
+        <img src="/images/logo.png" alt="N&V Tour" class="logo-img">
+        <span class="company-name">N&V Tour</span>
+      </div>
+    </a>
+
+    <ul class="menu-section" [class.active]="isMenuOpen()">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/sobre" routerLinkActive="active" (click)="closeMenu()">Sobre</a></li>
+      <li><a routerLink="/servicos" routerLinkActive="active" (click)="closeMenu()">Serviços</a></li>
+      <li><a routerLink="/parcerias" routerLinkActive="active" (click)="closeMenu()">Parcerias</a></li>
+      <li><a routerLink="/blog" class="blog-link" routerLinkActive="active" (click)="closeMenu()">Blog</a></li>
+      <li class="mobile-only">
+        <button class="cta-btn mobile" (click)="openWhatsapp()">Solicitar Orçamento</button>
+      </li>
+    </ul>
+
+    <div class="header-actions">
+      <button class="cta-btn desktop" (click)="openWhatsapp()">
+        <span>Solicitar Orçamento</span>
+      </button>
+
+      <div class="mobile-menu-btn" (click)="toggleMenu()" [class.active]="isMenuOpen()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+  </nav>
+</header>

@@ -1,0 +1,232 @@
+.header-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: var(--transition);
+  padding: 0 20px;
+
+  &.scrolled {
+    height: 70px;
+    background: var(--glass-dark);
+    box-shadow: var(--shadow-lg);
+    
+    .logo-section h1 {
+      color: white;
+    }
+
+    .menu-section li a {
+      color: rgba(255, 255, 255, 0.8);
+      &:hover, &.active {
+        color: white;
+      }
+    }
+  }
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%;
+  max-width: 1280px; 
+  margin: 0 auto;    
+}
+
+.logo-section {
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    gap: 12px;
+  }
+
+  .logo-img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+    filter: drop-shadow(0 0 10px rgba(180, 142, 58, 0.1));
+  }
+
+  .company-name {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    
+    // Gradient text for premium feel
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &:hover {
+    .logo-img { transform: scale(1.05); }
+    .company-name { opacity: 0.9; }
+  }
+}
+
+.menu-section {
+  display: flex;
+  list-style: none;
+  gap: 32px; 
+  margin: 0;
+  padding: 0;
+
+  li a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    &:hover, &.active {
+      color: var(--text-dark);
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  .blog-link {
+    background: var(--accent);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(180, 142, 58, 0.3);
+
+  &:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(180, 142, 58, 0.4);
+  }
+
+  &.desktop {
+    display: block;
+  }
+
+  &.mobile {
+    margin-top: 20px;
+  }
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1100;
+
+  span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--text-dark);
+    transition: var(--transition);
+  }
+
+  &.active {
+    span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  }
+}
+
+@media (max-width: 992px) {
+  .header-actions .cta-btn.desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .menu-section {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: var(--primary);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+    z-index: 1050;
+
+    &.active {
+      right: 0;
+    }
+
+    li a {
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .mobile-only {
+      display: block;
+    }
+  }
+}
+
+@media (min-width: 993px) {
+  .mobile-only {
+    display: none;
+  }
+}

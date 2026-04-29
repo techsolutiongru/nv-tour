@@ -1,0 +1,31 @@
+<section class="services-container section-padding">
+  <div class="section-header reveal">
+    <span class="subtitle">O que oferecemos</span>
+    <h2 class="section-title">Experiências Exclusivas</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.title) {
+      <div class="service-card reveal">
+        <div class="card-image">
+          <img [src]="service.image" [alt]="service.title" class="service-img">
+          <div class="card-overlay"></div>
+        </div>
+        
+        <div class="card-content">
+          <h3 class="service-title">{{ service.title }}</h3>
+          
+          <p class="service-description">
+            {{ service.description }}
+          </p>
+  
+          <button [routerLink]="['/servicos']" [fragment]="'service-' + $index" class="btn-card">
+            {{ service.buttonText }}
+            <span class="arrow-icon">→</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</section>

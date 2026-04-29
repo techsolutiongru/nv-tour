@@ -1,0 +1,217 @@
+.banner-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--primary); 
+}
+
+.background-wrapper {
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 2s ease-in-out, transform 10s ease-out;
+    
+    &.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+      rgba(15, 23, 42, 0.7) 0%, 
+      rgba(15, 23, 42, 0.4) 50%, 
+      rgba(15, 23, 42, 0.8) 100%);
+    z-index: 2;
+  }
+}
+
+.content-wrapper {
+  position: relative; 
+  z-index: 10; 
+  text-align: center;
+  color: white;
+  max-width: 1100px;
+  padding: 0 20px;
+
+  .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    line-height: 1;
+    margin-bottom: 2rem;
+    color: white;
+    font-weight: 700;
+
+    .highlight {
+      font-family: 'Playball', cursive; 
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 1.1em;
+      display: inline-block;
+      margin-left: 10px;
+    }
+  }
+
+  p {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 300;
+    margin-bottom: 4rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.4;
+  }
+
+  .cta-wrapper {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    button {
+      padding: 20px 45px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      transition: var(--transition);
+      cursor: pointer;
+      
+      &.btn-primary {
+        background: var(--accent);
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 15px 30px rgba(180, 142, 58, 0.3);
+        
+        svg {
+          transition: transform 0.4s;
+        }
+
+        &:hover {
+          background: var(--accent-hover);
+          transform: translateY(-5px);
+          box-shadow: 0 20px 40px rgba(180, 142, 58, 0.4);
+          
+          svg {
+            transform: translateX(8px);
+          }
+        }
+      }
+
+      &.btn-glass {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.2);
+          border-color: white;
+          transform: translateY(-5px);
+        }
+      }
+    }
+  }
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+  color: white;
+  opacity: 0.6;
+  transition: var(--transition);
+
+  &:hover {
+    opacity: 1;
+  }
+
+  .text {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+  }
+
+  .line {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      animation: scrollLine 2s infinite;
+    }
+  }
+}
+
+@keyframes scrollLine {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    h1 { font-size: 3rem; }
+    p { font-size: 1.1rem; margin-bottom: 3rem; }
+    .cta-wrapper {
+      flex-direction: column;
+      button { width: 100%; justify-content: center; }
+    }
+  }
+  
+  .scroll-down {
+    display: none;
+  }
+}

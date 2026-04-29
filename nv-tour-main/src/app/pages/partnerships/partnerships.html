@@ -1,0 +1,48 @@
+<app-header></app-header>
+
+<main class="partners-page">
+  <header class="page-intro section-padding">
+    <div class="reveal">
+      <span class="category-tag">Ecossistema Global</span>
+      <h1 class="main-title">Parcerias <span class="accent">Estratégicas</span></h1>
+      <p class="subtitle">Para garantir que sua experiência seja completa, contamos com uma rede curada de parceiros especializados em alto padrão.</p>
+      <div class="gold-divider"></div>
+    </div>
+  </header>
+
+  <section class="partners-vertical-list">
+    @for (partner of partnerDetails; track partner.title) {
+      <div class="partner-detail-item reveal">
+        <div class="partner-main">
+          <div class="partner-info">
+            <h2 class="partner-title">{{ partner.title }}</h2>
+            <p class="description">{{ partner.description }}</p>
+            
+            <div class="benefits-container">
+              <h3 class="benefits-title">Vantagens Exclusivas</h3>
+              <ul class="benefits-list">
+                @for (benefit of partner.benefits; track benefit) {
+                  <li>
+                    <span class="gold-bullet"></span>
+                    {{ benefit }}
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+          
+          <div class="partner-action">
+            <div class="action-box">
+              <p>Deseja utilizar este serviço em sua viagem?</p>
+              <button class="whatsapp-premium-btn" (click)="contatoWhatsapp()">
+                Solicitar Consultoria
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+</main>
+
+<app-footer></app-footer>
